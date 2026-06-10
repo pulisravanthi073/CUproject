@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Task | SkillTrackAI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="dash">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">🕒🤖</div>
+        <div>
+          <h2>SkillTrackAI</h2>
+          <p>Time Skill Tracker</p>
+        </div>
+      </div>
+
+      <nav class="side-links">
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a class="active" href="addtask.html">📝 Add Task</a>
+        <a href="timer.html">⏱️ Time Tracker</a>
+        <a href="prediction.html">📊 Prediction</a>
+        <a href="badges.html">🏅 Badges</a>
+        <a href="report.html">📅 Weekly Report</a>
+        <a href="index.html">🚪 Logout</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>💡 Tip: Add small tasks first!</p>
+      </div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Add New Task</h1>
+          <p class="page-sub">Plan tasks and generate a smart schedule.</p>
+        </div>
+
+        <div class="profile-box">
+          <div class="profile-circle">S</div>
+          <div>
+            <h4>Student</h4>
+            <p>Badge: <b>Consistent 🥈</b></p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ADD TASK FORM -->
+      <section class="card form-card">
+        <div class="card-head">
+          <h2>📝 Add Task</h2>
+          <p>Add multiple tasks and generate schedule</p>
+        </div>
+
+        <form class="task-form" id="taskForm">
+
+          <div class="form-row">
+            <div class="input-group">
+              <label>Task Title</label>
+              <input id="taskTitle" type="text" placeholder="Eg: Complete UI Design" required />
+            </div>
+
+            <div class="input-group">
+              <label>Priority</label>
+              <select id="taskPr" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Description</label>
+            <textarea id="taskDesc" rows="3" placeholder="Write task details..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label>Date</label>
+              <input id="taskDate" type="date" required />
+            </div>
+
+            <div class="input-group">
+              <label>Estimated Time (minutes)</label>
+              <input id="taskTime" type="number" min="5" placeholder="Eg: 45" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label>Category</label>
+              <select id="taskCat">
+                <option value="Study">Study</option>
+                <option value="College Work">College Work</option>
+                <option value="Project" selected>Project</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Status</label>
+              <select id="taskStatus">
+                <option value="Pending" selected>Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Clear</button>
+            <button type="submit" class="btn btn-primary">Add Task</button>
+          </div>
+
+        </form>
+      </section>
+
+
+      <!-- SAVED TASKS -->
+      <section class="card">
+        <div class="card-head">
+          <h2>📌 Added Tasks</h2>
+          <p>Tasks stored in browser (LocalStorage)</p>
+        </div>
+
+        <div class="task-list" id="savedTaskList"></div>
+      </section>
+
+
+      <!-- SCHEDULE SECTION -->
+      <section class="card">
+        <div class="card-head">
+          <h2>📅 Generate Smart Schedule</h2>
+          <p>Enter your free time and click make schedule</p>
+        </div>
+
+        <div class="form-row">
+          <div class="input-group">
+            <label>Free Start Time</label>
+            <input type="time" id="freeStart" required />
+          </div>
+
+          <div class="input-group">
+            <label>Free End Time</label>
+            <input type="time" id="freeEnd" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="makeScheduleBtn" class="btn btn-primary" type="button">
+            📌 Make Schedule
+          </button>
+          <button id="clearAllBtn" class="btn btn-outline" type="button">
+            🗑️ Clear All Tasks
+          </button>
+        </div>
+
+        <div id="scheduleOutput" class="schedule-output"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
